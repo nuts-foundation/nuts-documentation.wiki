@@ -29,32 +29,41 @@ The solution provides a base layer which provides capabilities on which the dist
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
 
 **Authentication**
+
 Every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
 
 **Authorization**
+
 Each document specifies who can alter it. For each document type is specified who can create it (see open question).
 
 **Storage**
+
 TODO
 
 **Discovery**
+
 Discovery of nodes in the network.
 
 **Privacy**
+
 TODO
 
 **Distribution**
+
 Reliable distribution of changes (in documents) on the network. Both notifications ("document X has changed") and contents ("these are the contents of document X").
 
 **Consensus**
+
 All nodes (eventually) agree on a state (a.k.a. eventual consistency) to resolve conflicting documents and/or split-brain scenarios.
 
 Note: this is not required until the network grows (in number of nodes), since the chance of a conflict is really small with the initial number of nodes.
 
 **Non-repudiation**
+
 Authenticity of documents is secured by a digital signature backed by the identity from the PKI structure.
 
 **Versioning**
+
 Documents are versioned as to allow updates.
 
 # Implementation
