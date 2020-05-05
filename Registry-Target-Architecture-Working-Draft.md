@@ -69,6 +69,7 @@ Documents are versioned as to allow updates.
 # Implementation
 * gRPC protocol for transport (since it defines a strict wire format, supports backwards compatibility and TLS).
 * Gossip protocol for notifying nodes of changes (in documents) and changes in the topology of the network (nodes joining/leaving)
+* Consensus protocol for resolving/preventing conflicts (Raft?). Might encompass some sort of CRDT.
 * ...
 
 
