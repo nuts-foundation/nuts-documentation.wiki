@@ -22,14 +22,25 @@ The solution provides a base layer which provides capabilities on which the dist
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
 
 **Authentication**
-
 Every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
 
 **Authorization**
 Each document (and/or document type?) specifies who can alter it
-* **Storage**: TODO
-* **Distribution**: distribution of new documents
-* **Consensus**: different nodes eventually agree on a consistent state (not required until later, 
+
+**Storage**
+TODO
+
+**Privacy**
+TODO
+
+**Distribution**
+Distribution of new documents
+
+**Consensus**
+Different nodes eventually agree on a consistent state (not required until later, 
+
+**Non-repudiation**
+Documents 
 
 # Criteria
 * The solution support a protocol to reliably notify other participants of changes
@@ -37,3 +48,6 @@ Each document (and/or document type?) specifies who can alter it
 * The solution p2p communication to (required for Corda)
 
 # Implementation path
+TODO
+
+Distributed Registry alongside current implementation (Github), to iteratively improve the solution until it stable enough to replace the current implementation.
