@@ -13,7 +13,9 @@ In the future we wish to replace Corda since it's too "enterprise" (heavy-weight
 Since this is a large and complicated task it's really something for the long term. As such, this architecture should just lay a foundation that can be used in future for the solution to build on that will ultimately replace Corda.
 
 # Overview
-The solution provides a base layer 
+The solution provides a base layer which provides capabilities on which the distributed Registry (and in the future the Corda replacement) will be built. 
+
+![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
 
 # Criteria
 * The solution support a protocol to reliably notify other participants of changes
