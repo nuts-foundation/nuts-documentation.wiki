@@ -26,6 +26,7 @@ TODO: Is this section useful?
 # Overview
 The solution provides a base layer which provides capabilities on which the distributed Registry (and in the future the Corda replacement) will be built. 
 
+## Capabilities
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
 
 **Authentication**
