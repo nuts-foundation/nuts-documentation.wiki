@@ -3,10 +3,11 @@ Goal is to describe the future architecture of the registry, its place in the Nu
 # Open Questions
 * How do we call the data we're storing and exchanging: records/documents/...? (for now: documents)
 * Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
+* Do we need a schema repository which specifies which document types are supported, how they're structured and who can create them? Useful for validation and authorization (e.g. only vendors can register organizations).
 
-# Goals
+# Applications
 
-There are 2 main goals for this architecture:
+There are 2 main applications for this architecture:
 
 ## 1. Distributed Registry
 The Registry currently lives on Github as a central source of truth. Since this is a single point of failure and a trusted third party (which we don't want) we want to have a distributed registry.
@@ -30,19 +31,22 @@ The solution provides a base layer which provides capabilities on which the dist
 Every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
 
 **Authorization**
-Each document (and/or document type?) specifies who can alter it
+Each document specifies who can alter it. For each document type is specified who can create it (see open question).
 
 **Storage**
 TODO
+
+**Discovery**
+Discovery of nodes in the network.
 
 **Privacy**
 TODO
 
 **Distribution**
-Distribution of new documents
+Reliable distribution of changes (in documents) on the network. Both notifications ("document X has changed") and contents ("these are the contents of document X").
 
 **Consensus**
-Different nodes eventually agree on a consistent state (not required until later, 
+All nodes (eventually) agree on a state (a.k.a. eventual consistency) to resolve conflicting documents and/or split-brain scenarios.
 
 **Non-repudiation**
 Documents 
@@ -52,4 +56,5 @@ Documents
 # Implementation path
 TODO
 
-Distributed Registry alongside current implementation (Github), to iteratively improve the solution until it stable enough to replace the current implementation.
+* Distributed Registry alongside current implementation (Github), to iteratively improve the solution until it stable enough to replace the current implementation.
+* Consensus protocol
