@@ -1,5 +1,9 @@
 Goal is to describe the future architecture of the registry, its place in the Nuts architecture and how to get there.
 
+# Open Questions
+* How do we call the data we're storing and exchanging: records/documents/...? (for now: documents)
+* Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
+
 # Goals
 
 There are 2 main goals for this architecture:
@@ -16,6 +20,12 @@ Since this is a large and complicated task it's really something for the long te
 The solution provides a base layer which provides capabilities on which the distributed Registry (and in the future the Corda replacement) will be built. 
 
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
+
+* **Authentication**: every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
+* **Authorization**: each document (and/or document type?) specifies who can alter it
+* **Storage**: TODO
+* **Distribution**: distribution of new documents
+* **
 
 # Criteria
 * The solution support a protocol to reliably notify other participants of changes
