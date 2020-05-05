@@ -21,11 +21,15 @@ The solution provides a base layer which provides capabilities on which the dist
 
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20overview.png)
 
-* **Authentication**: every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
-* **Authorization**: each document (and/or document type?) specifies who can alter it
+**Authentication**
+
+Every identity (vendor, organization) presented by a node is authenticated using PKI (Public Key Infrastructure).
+
+**Authorization**
+Each document (and/or document type?) specifies who can alter it
 * **Storage**: TODO
 * **Distribution**: distribution of new documents
-* **
+* **Consensus**: different nodes eventually agree on a consistent state (not required until later, 
 
 # Criteria
 * The solution support a protocol to reliably notify other participants of changes
