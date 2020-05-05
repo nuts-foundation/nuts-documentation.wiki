@@ -1,8 +1,8 @@
 Goal is to describe the future architecture of the registry, its place in the Nuts architecture and how to get there.
 
-# Motivation
+# Goals
 
-There are 2 main drivers for this architecture:
+There are 2 main goals for this architecture:
 
 ## 1. Distributed Registry
 The Registry currently lives on Github as a central source of truth. Since this is a single point of failure and a trusted third party (which we don't want) we want to have a distributed registry.
@@ -10,4 +10,14 @@ The Registry currently lives on Github as a central source of truth. Since this 
 ## 2. Replacing Corda
 In the future we wish to replace Corda since it's too "enterprise" (heavy-weight, not sure what its future is if ING stops funding it) and doesn't fit with the rest of Nuts' stack (Java + ArtemisMQ instead of Go) which requires bridging between different technologies which leads to extra complexity and instability. We foresee that we'll be building the replacement ourselves rather than taking something off-the-shelf (make vs "buy") since there seems to be no open source project that complies with our requirements (stable, future-proof, peer-to-peer, Go implementation, lightweight).
 
+Since this is a large and complicated task it's really something for the long term. As such, this architecture should just lay a foundation that can be used in future for the solution to build on that will ultimately replace Corda.
 
+# Overview
+The solution provides a base layer 
+
+# Criteria
+* The solution support a protocol to reliably notify other participants of changes
+* 
+* The solution p2p communication to (required for Corda)
+
+# Implementation path
