@@ -4,6 +4,7 @@ Goal is to describe the future architecture of the registry, its place in the Nu
 * How do we call the data we're storing and exchanging: records/documents/...? (for now: documents)
 * Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
 * Do we need a schema repository which specifies which document types are supported, how they're structured and who can create them? Useful for validation and authorization (e.g. only vendors can register organizations).
+* Which Gossip protocol are we going to use, are we going to build it ourselves or use an existing one?
 
 # Applications
 
@@ -48,10 +49,19 @@ Reliable distribution of changes (in documents) on the network. Both notificatio
 **Consensus**
 All nodes (eventually) agree on a state (a.k.a. eventual consistency) to resolve conflicting documents and/or split-brain scenarios.
 
-**Non-repudiation**
-Documents 
+Note: this is not required until the network grows (in number of nodes), since the chance of a conflict is really small with the initial number of nodes.
 
-# Technology
+**Non-repudiation**
+Authenticity of documents is secured by a digital signature backed by the identity from the PKI structure.
+
+**Versioning**
+Documents are versioned as to allow updates.
+
+# Implementation
+* gRPC protocol for transport (since it defines a strict wire format, supports backwards compatibility and TLS).
+* Gossip protocol for notifying nodes of changes (in documents) and changes in the topology of the network (nodes joining/leaving)
+* ...
+
 
 # Implementation path
 TODO
