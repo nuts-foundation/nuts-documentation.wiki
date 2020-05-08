@@ -14,11 +14,6 @@ In the future we wish to replace Corda since it's too "enterprise" (heavy-weight
 
 Since this is a large and complicated task it's really something for the long term. As such, this architecture should just lay a foundation that can be used in future for the solution to build on that will ultimately replace Corda.
 
-# Criteria
-TODO: Is this section useful?
-* Reliably notify other nodes of changes
-* Support "For Your Eyes Only"-exchange of private/secretive documents between 2 nodes (required for Corda)
-
 # Overview
 The solution provides a base layer which provides capabilities on which the distributed Registry (and in the future the Corda replacement) will be built. 
 
