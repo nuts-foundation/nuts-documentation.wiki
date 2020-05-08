@@ -99,9 +99,18 @@ Which protocols are we going to use, are we going to build it ourselves or use a
 
 **Decision**: TODO
 
-### Bootstrap nodes
+### Bootstrapping
+A p2p network needs to be bootstrap (find first peer to join the network). There are a few options:
+* Out-of-band (feasible)
+* Dedicated servers (feasible)
+* Local host cache (feasible for reconnecting)
+* Random Address Probing (not feasible: too few clients)
+* Network layer mechanisms/standard protocols (not feasible: not adopted widely)
+
+(List above is taken from [Decentralized Bootstrapping of P2P Systems](https://networking.ifip.org/2009/Website/proceedings/networking/1569173039.pdf) section 2.1 Bootstrapping P2P Systems)
+
+**Decision**: most feasible for Nuts is to have a dedicated bootstrap node run by the Nuts Foundation. This can be extended by letting trusted vendors act as bootstrap nodes so the Nuts Foundation's node won't become a single point of failure.
+
 When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
 * 1. Configure multiple bootstrap nodes in Nuts node.
 * 2. Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
-
-**Decision**: TODO
