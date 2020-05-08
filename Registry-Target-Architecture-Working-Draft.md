@@ -91,17 +91,17 @@ Do we need a schema repository which specifies which document types are supporte
 
 **Decision**: TODO
 
-### Gossip Protocol
-Which Gossip protocol are we going to use, are we going to build it ourselves or use an existing one?
+### Protocols
+Which protocols are we going to use, are we going to build it ourselves or use an existing one? Options:
+* Roll our own
+* Kademlia (DHT), but uses UDP while gRPC supports only reliable transports
+* 
 
 **Decision**: TODO
 
-### Discovery Protocol
-Which discovery protocol are we going to use?
-Options:
-* When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
-** 1. Configure multiple bootstrap nodes in Nuts node.
-** 2. Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
-* 
+### Bootstrap nodes
+When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
+* 1. Configure multiple bootstrap nodes in Nuts node.
+* 2. Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
 
 **Decision**: TODO
