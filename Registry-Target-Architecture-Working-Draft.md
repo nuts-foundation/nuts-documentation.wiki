@@ -75,28 +75,28 @@ TODO
 
 # Considerations
 
-**Terminology**
+### Terminology
 How do we call the data we're storing and exchanging: records/documents/...?
 
 **Decision**: for now they'll be called "documents".
 
 
-**Pull v.s. push**
+### Pull v.s. push
 Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
 
 **Decision**: *notified-pull* since we need p2p exchange (for private documents) but still need consensus (even for private documents), hashes will be used to establish it (consensus).
 
-**Schemas**
+### Schemas
 Do we need a schema repository which specifies which document types are supported, how they're structured and who can create them? Useful for validation and authorization (e.g. only vendors can register organizations).
 
 **Decision**: TODO
 
-**Gossip Protocol**
+### Gossip Protocol
 Which Gossip protocol are we going to use, are we going to build it ourselves or use an existing one?
 
 **Decision**: TODO
 
-**Discovery Protocol**
+### Discovery Protocol
 Which discovery protocol are we going to use?
 Options:
 * When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
