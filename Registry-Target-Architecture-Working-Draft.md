@@ -78,9 +78,14 @@ TODO
 
 # Considerations
 
-* How do we call the data we're storing and exchanging: records/documents/...?
-  Decision: for now they'll be called "documents".
+> How do we call the data we're storing and exchanging: records/documents/...?
+**Decision**: for now they'll be called "documents".
 
-* Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
-* Do we need a schema repository which specifies which document types are supported, how they're structured and who can create them? Useful for validation and authorization (e.g. only vendors can register organizations).
-* Which Gossip protocol are we going to use, are we going to build it ourselves or use an existing one?
+> Do we notify-pull or push data? Pushing data makes a simpler API, notify-pull enables larger document sizes and provide more security in who is allowed to read the document (for building permissioned p2p exchanges, e.g. Corda).
+**Decision:**: *notified-pull* since we need p2p exchange (for private documents) but still need consensus (even for private documents), hashes will be used to establish it (consensus).
+
+> Do we need a schema repository which specifies which document types are supported, how they're structured and who can create them? Useful for validation and authorization (e.g. only vendors can register organizations).
+**Decision**: TODO
+
+> Which Gossip protocol are we going to use, are we going to build it ourselves or use an existing one?
+**Decision**: TODO
