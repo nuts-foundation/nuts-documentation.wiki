@@ -95,7 +95,7 @@ Do we need a schema repository which specifies which document types are supporte
 Which protocols are we going to use, are we going to build it ourselves or use an existing one? Options:
 * Roll our own
 * Kademlia (DHT), but uses UDP while gRPC supports only reliable transports
-* 
+* libp2p: usuable and broad protocol suite, but its Go implementation is strongly linked to IPFS. It even depends on certain IPFS modules (e.g. https://github.com/libp2p/go-tcp-transport/blob/master/go.mod), while IPFS meant to be built on top of libp2p (instead of the other way around).
 
 **Decision**: TODO
 
