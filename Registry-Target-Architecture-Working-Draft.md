@@ -53,6 +53,8 @@ Reliable distribution of changes (in documents) on the network. Both notificatio
 
 All nodes (eventually) agree on a state (a.k.a. eventual consistency) to resolve conflicting documents and/or split-brain scenarios.
 
+Consensus is established on document hashes, rather than the documents themselves. This helps performance (hashes are a lot smaller than complete documents) and protects private documents.
+
 Note: this is not required until the network grows (in number of nodes), since the chance of a conflict is really small with the initial number of nodes.
 
 **Non-repudiation**
