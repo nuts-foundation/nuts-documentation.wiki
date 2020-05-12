@@ -12,7 +12,7 @@ The identifier at the vendor level identifies a Nuts node running at a specific 
 
 The identifier at the organisation level is used by the vendor to identify the internal deployment to be used in case the node serves more than one organisation. It's chosen by the vendor and should be globally unique. At the organisation level, extra external identifiers can be added to link this organisation to specific registries.
 
-The same goes for the organisation parts, the only difference is that a organisation part does not have a certificate (it uses the keys from the organisational root) and that it does not have an identifier, since it is linked to the organisational root. Multiple levels of organisation parts may exist.
+The same goes for the organisation parts, the only difference is that a organisation part does not have a certificate (it uses the keys from the organisational root) and that it does not have an identifier, since it is linked to the organisational root. Multiple levels of organisation parts may exist. External identifiers do not have to be unique.
 
 # Naming
 
