@@ -70,7 +70,7 @@ Documents are versioned as to allow updates.
 * Consensus protocol for resolving/preventing conflicts (Raft?). Might encompass some sort of CRDT.
 * ...
 
-## Registry
+## Use case: Registry
 The registry is essentially a X.509 certificate tree in which vendors enable data exchange for their client organizations by managing their part of the tree.
 
 ### Registry version monitoring
@@ -79,7 +79,7 @@ There's currently no way to monitor whether our peer Nuts nodes are using the ex
 ### Event distribution
 The registry consists of events (vendor registered, organization registered, endpoint registered) each of which describe an entity (vendor/organization/endpoint). These entities map to `documents` thus a registry event is represented as a `document` in the Nuts network layer.
 
-## Consent exchange
+## Use case: Consent exchange
 TODO
 
 
