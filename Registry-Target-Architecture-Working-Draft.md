@@ -72,6 +72,13 @@ Documents are versioned as to allow updates.
 
 ## Protocol
 
+### Example network (simple)
+The situation below is an example of a simple network with a node (_node A_) joins the network;
+1. Node _A_ connects to the configured bootstrap node (node _B_).
+2. When connected, node _B_ shares its peers with (node _A_).
+3. Node _A_ connects with _B_'s peers (_C_ and _D_).
+
+![](https://raw.githubusercontent.com/nuts-foundation/nuts-documentation/master/_static/images/network_protocol_simple_network.png)
 
 ## Use case: Registry
 The registry is essentially a X.509 certificate tree in which vendors enable data exchange for their client organizations by managing their part of the tree.
