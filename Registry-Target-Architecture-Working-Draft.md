@@ -60,7 +60,7 @@ Authenticity of documents is secured by a digital signature backed by the identi
 
 Documents are versioned as to allow updates.
 
-# Implementation
+# Realization
 
 ## Architectural overview
 ![](https://github.com/nuts-foundation/nuts-wiki-assets/raw/master/registry%20target%20architecture%20deployment.png)
@@ -71,7 +71,7 @@ Documents are versioned as to allow updates.
 * ...
 
 
-# Implementation path
+# Implementation
 TODO
 
 * Distributed Registry alongside current implementation (Github), to iteratively improve the solution until it stable enough to replace the current implementation.
