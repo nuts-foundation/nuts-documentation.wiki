@@ -73,7 +73,7 @@ Documents are versioned as to allow updates.
 ## Protocol
 
 ### Example network (simple)
-The situation below is an example of a simple network with a node (_node A_) joins the network;
+The situation below is an example of a simple network with a node (_node A_) joins the network which is already formed by _B_, _C_ and _D_;
 1. Node _A_ connects to the configured bootstrap node (node _B_).
 2. When connected, node _B_ shares its peers with (node _A_).
 3. Node _A_ connects with _B_'s peers (_C_ and _D_).
