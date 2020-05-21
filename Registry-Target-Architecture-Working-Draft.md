@@ -72,13 +72,20 @@ Documents are versioned as to allow updates.
 
 ## Protocol
 
-### Example network (simple)
+This section proposes a protocol which can be used to implement the network layer.
+
+### Joining the network (simple)
 The situation below is an example of a simple network with a node (_node A_) joins the network which is already formed by _B_, _C_ and _D_;
 1. Node _A_ connects to the configured bootstrap node (node _B_).
 2. When connected, node _B_ shares its peers with (node _A_).
 3. Node _A_ connects with _B_'s peers (_C_ and _D_).
 
 ![](https://raw.githubusercontent.com/nuts-foundation/nuts-documentation/master/_static/images/network_protocol_simple_network.png)
+
+### Flow
+The diagram below shows the workings of the protocol when (initially) connecting, discovery of new peers and broadcasting a hash.
+
+![](https://raw.githubusercontent.com/nuts-foundation/nuts-documentation/master/_static/images/network_protocol_sd.png)
 
 ## Use case: Registry
 The registry is essentially a X.509 certificate tree in which vendors enable data exchange for their client organizations by managing their part of the tree.
@@ -97,8 +104,8 @@ TODO
 TODO
 
 * Distributed Registry alongside current implementation (Github), iterating on the solution until it stable enough to replace the current implementation:
-** Periodically broadcast version of the (Github) registry of the local node.
-** Distribute events emitted by the local node.
+  * Periodically broadcast version of the (Github) registry of the local node.
+  * Distribute events emitted by the local node.
 * Consensus protocol
 
 # Considerations
@@ -143,5 +150,5 @@ A p2p network needs to be bootstrap (find first peer to join the network). There
 **Decision**: most feasible for Nuts is to have a dedicated bootstrap node run by the Nuts Foundation. This can be extended by letting trusted vendors act as bootstrap nodes so the Nuts Foundation's node won't become a single point of failure.
 
 When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
-* 1. Configure multiple bootstrap nodes in Nuts node.
-* 2. Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
+* Configure multiple bootstrap nodes in Nuts node.
+* Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
