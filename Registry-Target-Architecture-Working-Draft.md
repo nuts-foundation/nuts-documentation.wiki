@@ -100,6 +100,9 @@ Which protocols are we going to use, are we going to build it ourselves or use a
 * Roll our own
 * Kademlia (DHT), but uses UDP while gRPC supports only reliable transports
 * libp2p: usuable and broad protocol suite, but its Go implementation is strongly linked to IPFS. It even depends on certain IPFS modules (e.g. https://github.com/libp2p/go-tcp-transport/blob/master/go.mod), while IPFS meant to be built on top of libp2p (instead of the other way around).
+* devp2p: protocol suite powering Ethereum (much like libp2p for IPFS).
+
+Some principles from libp2p (and probably devp2p) (e.g. libp2p's multiaddr) are certainly useful for the Nuts network but the generic nature of the libp2p stack (e.g. protocol multiplexing) may introduce additional complexity we don't really need. Also, our intention is to build a full mesh network in the first place (since the number of nodes is relatively small, at least less than 100) while libp2p and devp2p are built to support global-scale blockchain networks.
 
 **Decision**: TODO
 
