@@ -88,6 +88,14 @@ Consensus will be implemented using Raft (or a similar protocol). Since Raft wor
 ### Failure and membership detection
 Failure detection (which nodes are dead) and membership detection (which nodes from the nodelist are actually live) might be implemented using SWIM-Lifeguard (Lifeguard is a set of extensions to SWIM by HashiCorp).
 
+### Document notification
+TODO: How are nodes 
+
+### Document discovery
+When a 
+
+### Document retrieval
+When a node wants to retrieve a document it asks `k` nodes for 
 
 ### Flow
 The diagram below shows the workings of the protocol when (initially) connecting, discovery of new peers and broadcasting a hash.
