@@ -74,6 +74,9 @@ Documents are versioned as to allow updates.
 
 This section proposes a protocol which can be used to implement the network layer.
 
+### Discovery
+When a node initially joins the network it makes itself known (to the network) by publishing its endpoints to the _node list_. The node list is made up of all documents with node info on the network. At the same time it reads the node list to discover nodes that could be online. It then connects to these nodes which then become the node's active peers.
+
 ### Consensus
 Consensus will be implemented using Raft (or a similar protocol). Since Raft works best with a small number of nodes (+/- max. 7) we envision that a subset of the network can participate in leader election.
 
