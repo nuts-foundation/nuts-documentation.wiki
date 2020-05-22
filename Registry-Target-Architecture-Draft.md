@@ -74,6 +74,12 @@ Documents are versioned as to allow updates.
 
 This section proposes a protocol which can be used to implement the network layer.
 
+### Consensus
+Consensus will be implemented using Raft (or a similar protocol). Since Raft works best with a small number of nodes (+/- max. 7) we envision that a subset of the network can participate in leader election.
+
+### Failure and membership detection
+Failure detection (which nodes are dead) and membership detection (which nodes from the nodelist are actually live) might be implemented using SWIM-Lifeguard (Lifeguard is a set of extensions to SWIM by HashiCorp).
+
 ### Joining the network (simple)
 The situation below is an example of a simple network with a node (_node A_) joins the network which is already formed by _B_, _C_ and _D_;
 1. Node _A_ connects to the configured bootstrap node (node _B_).
