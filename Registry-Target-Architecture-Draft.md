@@ -75,7 +75,12 @@ Documents are versioned as to allow updates.
 This section proposes a protocol which can be used to implement the network layer.
 
 ### Discovery
-When a node initially joins the network it makes itself known (to the network) by publishing its endpoints to the _node list_. The node list is made up of all documents with node info on the network. At the same time it reads the node list to discover nodes that could be online. It then connects to these nodes which then become the node's active peers.
+When a node initially joins the network it makes itself known (to the network) by publishing its endpoints to the _node list_. The node list is made up of all documents with node info on the network. At the same time it reads the node list to discover nodes that could be online. It then connects to these nodes which then become the node's active peers. In the diagram below _node A_ joins the network which is already formed by _B_, _C_ and _D_. After reading the node list _A_ connects to _C_ and _D_:
+
+![](https://raw.githubusercontent.com/nuts-foundation/nuts-documentation/master/_static/images/network_protocol_simple_network.png)
+
+### Bootstrapping
+When a new node wants to join the network it doesn't know any peers yet, since discovery is performed by downloading the node list _after_ joining the network. This is solved by having at least 1 _bootstrap node_ which's address is published on a well-known place. This bootstrap node is used to initially connect and read the node list to discover additional nodes.
 
 ### Consensus
 Consensus will be implemented using Raft (or a similar protocol). Since Raft works best with a small number of nodes (+/- max. 7) we envision that a subset of the network can participate in leader election.
@@ -83,13 +88,6 @@ Consensus will be implemented using Raft (or a similar protocol). Since Raft wor
 ### Failure and membership detection
 Failure detection (which nodes are dead) and membership detection (which nodes from the nodelist are actually live) might be implemented using SWIM-Lifeguard (Lifeguard is a set of extensions to SWIM by HashiCorp).
 
-### Joining the network (simple)
-The situation below is an example of a simple network with a node (_node A_) joins the network which is already formed by _B_, _C_ and _D_;
-1. Node _A_ connects to the configured bootstrap node (node _B_).
-2. When connected, node _B_ shares its peers with (node _A_).
-3. Node _A_ connects with _B_'s peers (_C_ and _D_).
-
-![](https://raw.githubusercontent.com/nuts-foundation/nuts-documentation/master/_static/images/network_protocol_simple_network.png)
 
 ### Flow
 The diagram below shows the workings of the protocol when (initially) connecting, discovery of new peers and broadcasting a hash.
