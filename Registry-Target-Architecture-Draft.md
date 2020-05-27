@@ -144,6 +144,7 @@ Do we need a schema repository which specifies which document types are supporte
 ### Protocols
 Which protocols are we going to use, are we going to build it ourselves or use an existing one? Options:
 * Roll our own
+* Noise (is it the same as Perlin Noise?): mainly used for trustless networks, while we have a network authority with the Nuts Root CA.
 * Kademlia (DHT), but uses UDP while gRPC supports only reliable transports
 * libp2p: usuable and broad protocol suite, but its Go implementation is strongly linked to IPFS. It even depends on certain IPFS modules (e.g. https://github.com/libp2p/go-tcp-transport/blob/master/go.mod), while IPFS meant to be built on top of libp2p (instead of the other way around).
 * devp2p: protocol suite powering Ethereum (much like libp2p for IPFS).
