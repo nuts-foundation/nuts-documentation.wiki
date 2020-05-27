@@ -168,3 +168,6 @@ A p2p network needs to be bootstrap (find first peer to join the network). There
 When using a bootstrap node we don't want a single point of failure (Nuts Foundation bootstrap node), so we needs something to combat that, options:
 * Configure multiple bootstrap nodes in Nuts node.
 * Use DNS by registering multiples aliases for the domain (`bootstrap.nuts.nl -> [node.nuts.nl, nuts.vendor1.nl, nuts.vendor2.nl, nuts.vendor3.nl]`) for load balancing and high-availability.
+
+## Other material
+* Discovery in Ethereum: https://github.com/ethereum/devp2p/blob/master/discv5/discv5-theory.md
