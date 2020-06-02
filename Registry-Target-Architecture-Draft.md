@@ -119,9 +119,9 @@ TODO
 
 Implementation path:
 1. Distributed Registry alongside current implementation (Github), iterating on the solution until it stable enough to replace the current implementation.
-   1. Add API to Network for adding documents (so Registry can add its events as documents).
-   2. Add persistent storage for document log.
-   3. Build the Network TLS trust store from Registry (as long vendor certificates are self-signed).
+   1. Add API to Network for adding documents (so Registry can add its events as documents, https://github.com/nuts-foundation/nuts-network/issues/10).
+   2. Add persistent storage for document log (https://github.com/nuts-foundation/nuts-network/issues/4).
+   3. Build the Network TLS trust store from Registry (as long vendor certificates are self-signed, https://github.com/nuts-foundation/nuts-network/issues/8).
    4. Integrate Registry; add processed events to Network document log
    5. Host Bootstrap node
 2. Consensus protocol
