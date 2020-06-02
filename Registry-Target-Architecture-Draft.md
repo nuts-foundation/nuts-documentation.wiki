@@ -116,12 +116,15 @@ TODO
 
 
 # Implementation
-TODO
 
-* Distributed Registry alongside current implementation (Github), iterating on the solution until it stable enough to replace the current implementation:
-  * Periodically broadcast version of the (Github) registry of the local node.
-  * Distribute events emitted by the local node.
-* Consensus protocol
+Implementation path:
+1. Distributed Registry alongside current implementation (Github), iterating on the solution until it stable enough to replace the current implementation.
+   1. Add API to Network for adding documents (so Registry can add its events as documents).
+   2. Add persistent storage for document log.
+   3. Build the Network TLS trust store from Registry (as long vendor certificates are self-signed).
+   4. Integrate Registry; add processed events to Network document log
+   5. Host Bootstrap node
+2. Consensus protocol
 
 # Considerations
 
