@@ -72,7 +72,7 @@ Note: since _all keys are equal_, signature checking can't follow the hierarchy,
 ## Security Key registration event a.k.a. SecurityKeyEvent
 
 | field | type | description |
-|-- |-- |
+|--|--|--|
 | Organization | Identifier | reference to the organisation the security key belongs to. Also needed to find public key for signature verification.
 | data | authenticatorData | complex type.
 | data.relyingParty | string? | relying party ID, this must identify the organisation as an URL which must be a subset of the URL used to register the token. TODO: do not register this/keeep private?
