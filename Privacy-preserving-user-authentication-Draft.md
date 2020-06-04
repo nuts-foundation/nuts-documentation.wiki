@@ -21,3 +21,5 @@ Based on these requirements, the main idea is to add Hardware Security Modules (
 - and lastly: the vendor has been vouched for by the network controller.
 
 Only point missing here is to prove a care organisation has chosen the vendor by providing some means of third-party authentication, eg: the care organisation could upload a private key and certificate issued by a third party. But this would be part of a different RFC :)
+
+Given all this, we now have enough data to know if a user is authenticated for retrieving data as defined in the registered legal base.
