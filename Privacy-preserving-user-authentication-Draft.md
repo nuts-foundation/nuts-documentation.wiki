@@ -67,6 +67,18 @@ Keys are registered using the software provided by the vendor. If a vendor would
 
 Key revocation follows the same design as other records in the registry. Nothing is deleted but a new record is provided pointing to the previous one. This allows for proving signatures were valid in the past.
 
+Note: since _all keys are equal_, signature checking can't follow the hierarchy, security keys should be treated as _special_ this might heart the implementation a bit...
+
+## Security Key registration event a.k.a. SecurityKeyEvent
+
+| field | type | description |
+|-- |-- |
+| Organization | Identifier | reference to the organisation the security key belongs to. Also needed to find public key for signature verification.
+| data | authenticatorData | complex type.
+| data.relyingParty | string? | relying party ID, this must identify the organisation as an URL which must be a subset of the URL used to register the token. TODO: do not register this/keeep private?
+| data.credentialID | string | base64 encoded credential ID. TODO: urn notation
+| data.credentialPublicKey | JKW | public key associated with the credentialID
+
 # Authentication
 
 The flow for authenticating a user for the network and how this is stored in the local node
