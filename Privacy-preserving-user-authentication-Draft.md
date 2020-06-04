@@ -80,6 +80,12 @@ The data specification below will be the payload for the `SecurityKeyEvent`. The
 
 Note: it is not needed to store the relying party ID since that can be kept private to the node.
 
+## Registration flow
+
+The following diagram describes the registration flow including the first time registration.
+
+The [webauthn guide](https://webauthn.guide) covers many aspects of the registration flow. 
+
 # Authentication
 
 The flow for authenticating a user for the network and how this is stored in the local node
