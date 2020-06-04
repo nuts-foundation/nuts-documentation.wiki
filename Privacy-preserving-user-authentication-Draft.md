@@ -55,15 +55,17 @@ There are two types of devices: _cross-platform_ and _platform_. Cross-platform 
 
 The basic principle of the security keys is: _keys can add keys_ and _keys can authenticate users_. But this leaves the question of how to add the first key?
 
-The first key will be added with the signature of the care organisation private key (kept by the vendor). Once a security key is registered, only security keys can add/remove security keys. If the bootstrap fails, for example because the security key is broken, the care organisation key/certificate may revoke a security key if-and-only-if a single security key is active at the given time.
+The first key will be added with the signature of the care organisation private key (kept by the vendor). Once a security key is registered, only security keys can add/remove security keys. If the bootstrap fails, for example because the security key is broken, the care organisation key/certificate may revoke a security key.
 
-Any security key may add a new security key or may revoke another security key. This will keep this part simple in a system that is growing in complexity. Security key registrations are only valid in the context of the care organisation (through the registry hierarchy) and it's vendor (through the relying party ID). So a key that gets stolen can only be abused if the thief has access to the secured environment of the care organisation hosted by the vendor. The boundary of a two-factor authentication step should provide the care organisation enough time to revoke the key.
+Any security key may add a new security key and the organisation key can revoke a security key. This will keep this part simple in a system that is growing in complexity. Security key registrations are only valid in the context of the care organisation (through the registry hierarchy) and it's vendor (through the relying party ID). So a key that gets stolen can only be abused if the thief has access to the secured environment of the care organisation hosted by the vendor. The boundary of a two-factor authentication step should provide the care organisation enough time to revoke the key.
 
 ## Registered keys overview
 
-_could be provided by network controller_
+Keys are registered using the software provided by the vendor. If a vendor would handout security keys to a care organisation, there's no way for the care organisation to check which keys are registered other than using the vendor software for checking this. Therefore the network controller could provide a portal which gives an overview of the registered keys.
 
 ## Key revocation
+
+Key revocation follows the same design as other records in the registry. Nothing is deleted but a new record is provided pointing to the previous one. This allows for proving signatures were valid in the past.
 
 # Authentication
 
