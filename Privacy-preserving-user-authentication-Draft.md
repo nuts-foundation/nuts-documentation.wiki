@@ -1,4 +1,4 @@
-## Abstract
+# Abstract
 
 The main goal of the Nuts software is to provide a basic layer for answering that one question: may a care professional access the medical data from a patient stored by a specific care organisation. We already defined the different roles (actor, subject, custodian), we provided a means for identifying (attribute based) a user with a session and we solved the problem distributing the legal base on which data may be exchanged. All of these solutions are defined at the care organisation level, the user session is only authenticated by the vendor and not yet by the care organisation. This RFC will address that problem.
 
@@ -23,3 +23,27 @@ Based on these requirements, the main idea is to add Hardware Security Modules (
 Only point missing here is to prove a care organisation has chosen the vendor by providing some means of third-party authentication, eg: the care organisation could upload a private key and certificate issued by a third party. But this would be part of a different RFC :)
 
 Given all this, we now have enough data to know if a user is authenticated for retrieving data as defined in the registered legal base.
+
+# Webauth
+
+The term Hardware Security Module, mentioned earlier, might be a bit of an overstatement (and maybe even wrong in the eyes of hardcore security experts). What we actually mean is security keys, like the [yubikey](https://www.yubico.com/). Security keys allow for setting cryptographic signatures outside the influence of the vendor. They are relatively cheap, easy to use and integrate well into almost every platform.
+
+The use of these keys has been standardised in the [webauthn](https://www.w3.org/TR/webauthn/) specification. Also see: https://webauthn.io/ and https://webauthn.guide/.
+
+## Terminology
+
+(taken from specification)
+
+| term | description |
+|--|--|
+| Authenticator | A cryptographic entity used by a WebAuthn Client to (i) generate a public key credential and register it with a Relying Party, and (ii) authenticate by potentially verifying the user, and then cryptographically signing and returning, in the form of an Authentication Assertion, a challenge and other data presented by a WebAuthn Relying Party (in concert with the WebAuthn Client). |
+| Webauthn client | A WebAuthn Client is an intermediary entity typically implemented in the user agent (in whole, or in part). Conceptually, it underlies the Web Authentication API and embodies the implementation of internal methods. It is responsible for both marshalling the inputs for the underlying authenticator operations, and for returning the results of the latter operations to the Web Authentication API's callers. | 
+| WebAuthn Relying Party | The entity whose web application utilizes the Web Authentication API to register and authenticate users. |
+
+## Privacy
+By default a Webauthn client will not ask for any details about the specific device. A device can be registered by a rawID and the associated public key. The authenticator will link the WebAuthn relying party to the rawID/public key internally. The WebAuthn relying party is usually defined by the URL. An authenticator will issue a different ID for each new registration so there's now way of knowing if a device is used elsewhere. The Nuts registry will contain the rawID and public key. A vendor should link the rawID to something more human readable for internal usage, things like: "vault key 1" or "Bob's key" are easier to trace within the organisation. This description should not be published to other registries.
+
+## Cryptography
+Each device supports their own suite of algorithms. The Webauthn specification links to the [CBOR Object Signing and Encryption (COSE) specification](https://tools.ietf.org/html/rfc8152#page-37) which in turn links to [Elliptic Curve Cryptography Subject Public Key Information](https://tools.ietf.org/html/rfc5480#section-4) for the different combinations that can be used. For RSA type keys, the specification refers to (PKCS #1: RSA Cryptography Specifications Version 2.2)[https://tools.ietf.org/html/rfc8017]. Since Cose is not that much different from Jose, the storing of keys/signatures should be a problem using JWK/JWS.
+
+## Types of devices
