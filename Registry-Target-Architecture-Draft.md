@@ -26,7 +26,7 @@ Every identity (vendor, organization) presented by a node is authenticated using
 
 **Authorization**
 
-Each document specifies who can alter it. For each document type is specified who can create it (see open question).
+Each document specifies who can alter it. For each document type is specified who can create it (see open question). This is achieved using ACL-like concepts.
 
 **Storage**
 
@@ -38,7 +38,7 @@ Discovery of nodes in the network.
 
 **Privacy**
 
-TODO
+Certain document types might contain sensitive information which we don't want everyone on the network to know about (consents). By encrypting document metadata with the keys of the intended receivers we can make sure only they are able to access that information.
 
 **Distribution**
 
@@ -89,13 +89,16 @@ Consensus will be implemented using Raft (or a similar protocol). Since Raft wor
 Failure detection (which nodes are dead) and membership detection (which nodes from the nodelist are actually live) might be implemented using SWIM-Lifeguard (Lifeguard is a set of extensions to SWIM by HashiCorp).
 
 ### Document notification
-TODO: How are nodes 
+TODO
 
 ### Document discovery
-When a 
+TODO
 
 ### Document retrieval
-When a node wants to retrieve a document it asks `k` nodes for 
+TODO
+
+### Access Control Lists (ACL)
+When a node adds a document, it might contain sensitive information that not everyone on the network is allowed to read, so it might want to restrict access. Since the retrieval of document contents is effectively pull-based (query documents -> reply), the node being queried can decide whether or not 
 
 ### Flow
 The diagram below shows the workings of the protocol when (initially) connecting, discovery of new peers and broadcasting a hash.
