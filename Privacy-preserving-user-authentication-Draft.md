@@ -71,13 +71,14 @@ Note: since _all keys are equal_, signature checking can't follow the hierarchy,
 
 ## Security Key registration event a.k.a. SecurityKeyEvent
 
+The data specification below will be the payload for the `SecurityKeyEvent`. The Organisation should match the one used to sign the event.
+
 | field | type | description |
 |--|--|--|
 | Organization | Identifier | reference to the organisation the security key belongs to. Also needed to find public key for signature verification.
-| data | authenticatorData | complex type.
-| data.relyingParty | string? | relying party ID, this must identify the organisation as an URL which must be a subset of the URL used to register the token. TODO: do not register this/keeep private?
-| data.credentialID | string | base64 encoded credential ID. TODO: urn notation
-| data.credentialPublicKey | JKW | public key associated with the credentialID
+| credential | JKW | credential in JWK format. Note that the credentialID can be added as "kid"
+
+Note: it is not needed to store the relying party ID since that can be kept private to the node.
 
 # Authentication
 
