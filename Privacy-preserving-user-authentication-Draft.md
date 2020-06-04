@@ -49,9 +49,21 @@ Each device supports their own suite of algorithms. The Webauthn specification l
 ## Types of devices
 There are two types of devices: _cross-platform_ and _platform_. Cross-platform are the USB,NFC and bluetooth type of devices. Platform devices include, fingerprint readers and facial scans. For know we do not prefer one or another.
 
-# Registration
+# Registration of security key
 
-The flow for adding a security key and how this is stored in the registry
+## Key registration hierarchy
+
+The basic principle of the security keys is: _keys can add keys_ and _keys can authenticate users_. But this leaves the question of how to add the first key?
+
+The first key will be added with the signature of the care organisation private key (kept by the vendor). Once a security key is registered, only security keys can add/remove security keys. If the bootstrap fails, for example because the security key is broken, the care organisation key/certificate may revoke a security key if-and-only-if a single security key is active at the given time.
+
+Any security key may add a new security key or may revoke another security key. This will keep this part simple in a system that is growing in complexity. Security key registrations are only valid in the context of the care organisation (through the registry hierarchy) and it's vendor (through the relying party ID). So a key that gets stolen can only be abused if the thief has access to the secured environment of the care organisation hosted by the vendor. The boundary of a two-factor authentication step should provide the care organisation enough time to revoke the key.
+
+## Registered keys overview
+
+_could be provided by network controller_
+
+## Key revocation
 
 # Authentication
 
