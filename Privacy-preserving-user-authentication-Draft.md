@@ -47,3 +47,18 @@ By default a Webauthn client will not ask for any details about the specific dev
 Each device supports their own suite of algorithms. The Webauthn specification links to the [CBOR Object Signing and Encryption (COSE) specification](https://tools.ietf.org/html/rfc8152#page-37) which in turn links to [Elliptic Curve Cryptography Subject Public Key Information](https://tools.ietf.org/html/rfc5480#section-4) for the different combinations that can be used. For RSA type keys, the specification refers to (PKCS #1: RSA Cryptography Specifications Version 2.2)[https://tools.ietf.org/html/rfc8017]. Since Cose is not that much different from Jose, the storing of keys/signatures should be a problem using JWK/JWS.
 
 ## Types of devices
+There are two types of devices: _cross-platform_ and _platform_. Cross-platform are the USB,NFC and bluetooth type of devices. Platform devices include, fingerprint readers and facial scans. For know we do not prefer one or another.
+
+# Registration
+
+The flow for adding a security key and how this is stored in the registry
+
+# Authentication
+
+The flow for authenticating a user for the network and how this is stored in the local node
+
+# Extension to the Nuts OAuth flow
+
+Additional data in the access-token request and checks to be done by the Nuts node.
+
+Note: additional checks needed when signing login contract? If not authenticated display message?
