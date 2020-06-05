@@ -82,18 +82,33 @@ Note: it is not needed to store the relying party ID since that can be kept priv
 
 ## Registration flow
 
-The following diagram describes the registration flow for the first time registration.
+### Initial key registration
 
-![](https://raw.githubusercontent.com/wiki/nuts-foundation/nuts-documentation/images/Nuts%20webauthn%20registration-initial.png)
+![initial registration](https://raw.githubusercontent.com/wiki/nuts-foundation/nuts-documentation/images/Nuts%20webauthn%20registration-initial.png)
+
+For registering the first security key, an administrator logs in and goes to the key overview page. This is something under the control of the vendor. When no keys are present, it should start the flow for registering the first key. This will send the administrator to a Webauthn registration flow. The administrator will be asked to activate their security key. This will give the vendor the Authenticator data which has to be send to the Nuts node. The Nuts node will check if it's the first key and will sign it with the organisation key. It'll then broadcast the SecurityKeyEvent to all the other nodes. The other nodes will only accept this event if it's the first key for this organisation. 
+
+### Additional key registration
+
+![initial registration](https://raw.githubusercontent.com/wiki/nuts-foundation/nuts-documentation/images/Nuts%20webauthn%20registration-additional.png)
+
+The flow for adding a security key for an organisation is quite similar, only after the new key has been activated, the newly acquired Authenticator data has to be signed by another security key. This means that the Authenticator data is only a request until it's signed. This means that any administrator that already has an activated security key should be able to see all requests and should be able to sign the request. A signature can be acquired by sending the hash of the authenticator data (or pub key) as challenge to an already registered key. After activation the vendor software will have the new authenticator data, the challenge for this data, the signature and the authenticator data of the already registered key. Together this data should be sent to the Nuts node which will register it on the network. A signature on an event is a JWS which is able to hold the identity of the signing key so it can be matched against the registry.
+
+### Final remarks on flows
+
+The flows illustrate that there's quite some things to implement for the vendor. This raises the question if the Nuts node should add some form of security key storage as default functionality.
 
 The [webauthn guide](https://webauthn.guide) covers the technical aspects of the registration flow. 
 
 # Authentication
 
-The flow for authenticating a user for the network and how this is stored in the local node
+![initial registration](https://raw.githubusercontent.com/wiki/nuts-foundation/nuts-documentation/images/Nuts%20webauthn%20registration-authentication.png)
+
+For the authentication part it's required to register a user identity (according to Nuts contracts) locally. This will allow a user to use this proof-of-relationship when requesting medical data at a different care organisation (together with the signed login contract). To register a user identity, a user has to be invited (or on its own initiative) to disclose a set of attributes (initials, date of birth, birthname, e-mail address as stated in login contract V2) and have it signed by a security key. So after logging in, a user goes to the disclosure page and starts the Irma flow. The user will be asked to scan a qr-code with their Irma app and disclose the set of attributes. It could be possible to just add these by hand, but we have to make sure they match exactly with what is registered in the Irma app. The disclosed attributes will have to be stored by the vendor. The administrator must then approve the request, this is done by getting a hash from the set of attributes and send it as webauthn challenge to the administrator security key. After interaction with the security key the vendor software will have a signature. Together with the authenticator data and set of attributes this can be registered at the Nuts node. The Nuts node will not distribute these to other nodes. This signature will only be used in the oauth flow.
 
 # Extension to the Nuts OAuth flow
 
+TODO
 Additional data in the access-token request and checks to be done by the Nuts node.
 
 Note: additional checks needed when signing login contract? If not authenticated display message?
