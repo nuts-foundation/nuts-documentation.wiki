@@ -84,7 +84,7 @@ Note: it is not needed to store the relying party ID since that can be kept priv
 
 The following diagram describes the registration flow for the first time registration.
 
-
+![](https://raw.githubusercontent.com/wiki/nuts-foundation/nuts-documentation/images/Nuts%20webauthn%20registration-initial.png)
 
 The [webauthn guide](https://webauthn.guide) covers the technical aspects of the registration flow. 
 
