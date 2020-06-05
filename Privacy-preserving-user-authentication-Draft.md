@@ -82,9 +82,11 @@ Note: it is not needed to store the relying party ID since that can be kept priv
 
 ## Registration flow
 
-The following diagram describes the registration flow including the first time registration.
+The following diagram describes the registration flow for the first time registration.
 
-The [webauthn guide](https://webauthn.guide) covers many aspects of the registration flow. 
+
+
+The [webauthn guide](https://webauthn.guide) covers the technical aspects of the registration flow. 
 
 # Authentication
 
