@@ -1,6 +1,6 @@
 Given changes in requirements due to plans for dropping Corda, the requirements have changed and some options have opened up which were previous not possible.
 
-# Network Requirements
+# Nuts Requirements
 
 ## Registry
 - There's one network authority.
@@ -14,7 +14,7 @@ Given changes in requirements due to plans for dropping Corda, the requirements 
 - Mutual TLS (mTLS) is used in all cases.
 - Generic endpoints (non medical) only accept vendor certificates.
 - [Discussion] Data endpoints (eg: patient records) only accept care organisation certificates. OR Data endpoints (eg: patient records) only accept vendor certificates.
-- The vendor has control over which certificates are allowed access to data endpoints.
+- The vendor has control over which certificates are allowed access to data/generic endpoints.
 
 ## Identification
 
@@ -24,7 +24,6 @@ Given changes in requirements due to plans for dropping Corda, the requirements 
 ## Authentication
 
 - Users must be related to a care organisation.
-- Vendors must not have control over the User - care organisation relation.
 - No personal information of users is shared when not needed to. (for example for NEN7513 it's required)
 - Adding the user - care organisation relation can only be added by administrators of the care organisation.
 - The vendor should be able to remove the user - care organisation relation. (to comply with regulations when revoking credentials)
@@ -34,6 +33,7 @@ Given changes in requirements due to plans for dropping Corda, the requirements 
 a.k.a. legal base for exchanging data regarding a patient.
 
 - Authorization is given on the care organisation (custodian - actor) level.
+- Authorization is use-case specific.
 - The custodian is responsible for registering and checking the authorization.
 - When a request for data is made by a user for a patient's records, the user->actor->legalBase->custodian->patient chain has to be valid by means of a cryptographic chain.
 - The actor is responsible for authentication, but the root of trust lies with TTP's.
@@ -83,7 +83,7 @@ This would imply that, for the sake of simplicity, the vendor certificate is use
 
 # Appendix A glossary
 
-### Actor
+## Actor
 
 Means different things in different context. It always includes the care organisation which is requesting data. It might include the user working for the care organisation and in most cases the vendor of the care organisation is also involved. In the most extended version it means:
 
@@ -92,6 +92,6 @@ Means different things in different context. It always includes the care organis
 - a user which has been identified by means of a cryptographic signature.
 - a relation between care organisation and user by means of a cryptographic signature where the pri-key is in control of the care organisation.
 
-### Custodian
+## Custodian
 
 The keeper of the data for a given patient. This involves the responsible care organisation and it's vendor in the same way as described under _Actor_.
