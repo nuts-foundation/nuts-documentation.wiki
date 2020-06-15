@@ -38,6 +38,18 @@ a.k.a. legal base for exchanging data regarding a patient.
 - When a request for data is made by a user for a patient's records, the user->actor->legalBase->custodian->patient chain has to be valid by means of a cryptographic chain.
 - The actor is responsible for authentication, but the root of trust lies with TTP's.
 
+## Crypto
+
+TODO:
+- use-cases:
+  - TLS connection between registries
+  - TLS connection between vendors
+  - Event signing vendor
+  - Event signing org
+  - Encryption
+  - JWT signing
+- for each use-case:
+
 # Discussion points
 
 ## White/Blacklisting & Certificate origin for mTLS
