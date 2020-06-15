@@ -49,6 +49,16 @@ TODO:
   - Encryption
   - JWT signing
 - for each use-case:
+  - algo's allowed?
+  - what if key is stolen?
+  - what if key is lost?
+  - what if key is old? (key rotation)
+  - what if the cert is revoked?
+  - how is the cert revoked?
+  - what to do after revocation?
+  - where is the key used?
+  - how often is it used?
+  - what is the impact?
 
 # Discussion points
 
