@@ -42,17 +42,23 @@ Since the mTLS certificate can't be used for signing events, the vendor must hav
 
 ## Adding an organisation
 
-The vendor can add an organisation by generating a self-signed certificate (TODO: or do we need a CA for this?) with the organisation identifier and signing the event with its signing certificate. In addition to the current SAN, the domain of the organisation is also present in the certificate. This certificate is only used for signing JWT's.
+The vendor can add an organisation by uploading a proof and signing the event with its signing certificate.
 
-As an alternative a certificate issued by a TTP could also be uploaded, this certificate could also prove the organisation is a care organisation. (BUT: expensive, not correct, etc)
+The proof can be:
 
-## Validating an organisation
+- A certificate issued by a TTP, this certificate proves the organisation is a care organisation. (BUT: expensive, not correct, etc) It might also prove some identifiers (SAN).
 
-An organisation could be validated by uploading some proof of possession of the registered domain. This can be done by a care organisation member that signs a statement with an Irma signature using the e-mail attribute. The e-mail address used must be found on the website of the organisation (domain from certificate) or it must be present in the /.well-known/nuts.txt file. This would allow for domains to differ from the e-mail address.
+- Uploading some proof of possession of the registered domain. This can be done by a care organisation member that signs a statement with an Irma signature using the e-mail attribute. The e-mail address used must be found on the website of the organisation (domain also present in entry) or it must be present in the /.well-known/nuts.txt file. This would allow for domains to differ from the e-mail address.
 
 This in itself doesn't proof an organisation is a care organisation. But it would allow for a user to check the advertised website and judge for themselves if it's trustworthy.
 
-An advertised proof could be made mandatory for an organisation in the actor role.
+An advertised proof-event could be made mandatory for an organisation in the actor role. This event would be signed with the vendor key. This will proof that the organisation member is using the vendor software for adding the proof.
+
+TODO: does it have to be renewed. How does the care organisation revoke the proof?
+
+# Loose ends
+
+The mTLS connection uses the vendor mTLS certificate. The JWT did use an organisation certificate, but the key is already controlled by the vendor, so what use does it have? Can the JWT 
 
 # TODO
 
