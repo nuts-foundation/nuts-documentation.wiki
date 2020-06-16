@@ -58,7 +58,7 @@ TODO: does it have to be renewed. How does the care organisation revoke the proo
 
 # Loose ends
 
-The mTLS connection uses the vendor mTLS certificate. The JWT did use an organisation certificate, but the key is already controlled by the vendor, so what use does it have? Can the JWT 
+The mTLS connection uses the vendor mTLS certificate. The JWT did use an organisation certificate, but the key is already controlled by the vendor, so what use does it have? Can the JWT be signed with the same mTLS certificate? This wouldn't be the same signature as used by the TLS connection since it involved the certificate of the other side.
 
 # TODO
 
