@@ -30,9 +30,29 @@ Using this as a base, we can have certain certificates be self-signed. It's only
 
 # Changes in specification
 
-## Network authority
+## Network authority bootstrap
 
-The network authority 
+The network authority adds the first certificate(s) to the registry and therefore defines the root of trust. This can be a single self-signed certificate or a CA-tree. Using a CA offers benefits with renewing and revoking in production. This event that may be unsigned or self-signed.
+
+The network authority adds vendor TLS certificates via signed events. These can be self-signed or have been issued by a TTP for extra trust.
+
+## Adding a vendor
+
+Since the mTLS certificate can't be used for signing events, the vendor must have a way to add a signing certificate. It does this by just publishing it, it's DN and extensions just have to be unique for other nodes to accept it. This vendor certificate doesn't have any value yet. It's important to remember that both the mTLS certificate and the signing certificate are in control of the vendor. So anything that will be signed with the signing certificate proves the relation from the vendor to the event contents (but not the other way around).
+
+## Adding an organisation
+
+The vendor can add an organisation by generating a self-signed certificate (TODO: or do we need a CA for this?) with the organisation identifier and signing the event with its signing certificate. In addition to the current SAN, the domain of the organisation is also present in the certificate. This certificate is only used for signing JWT's.
+
+As an alternative a certificate issued by a TTP could also be uploaded, this certificate could also prove the organisation is a care organisation. (BUT: expensive, not correct, etc)
+
+## Validating an organisation
+
+An organisation could be validated by uploading some proof of possession of the registered domain. This can be done by a care organisation member that signs a statement with an Irma signature using the e-mail attribute. The e-mail address used must be found on the website of the organisation (domain from certificate) or it must be present in the /.well-known/nuts.txt file. This would allow for domains to differ from the e-mail address.
+
+This in itself doesn't proof an organisation is a care organisation. But it would allow for a user to check the advertised website and judge for themselves if it's trustworthy.
+
+An advertised proof could be made mandatory for an organisation in the actor role.
 
 # TODO
 
