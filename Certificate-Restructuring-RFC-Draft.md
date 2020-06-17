@@ -72,9 +72,4 @@ The backup key will be shown (private part) when bootstrapping the node. The pub
 
 ## CA
 The CA key will be kept offline. In case of compromising the signing key, a new certificate can be added using the CA. This notifies all other nodes that the old one is no longer valid.
-**This connect better to the current setup**
-
-# TODO
-
-- backup keys
-- crypto list from [Trust & Security](Trust-And-Security)
+**This connects better to the current setup**
