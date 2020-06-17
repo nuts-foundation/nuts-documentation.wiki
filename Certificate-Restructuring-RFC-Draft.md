@@ -41,7 +41,9 @@ Using this as a base, we can have certain certificates be self-signed. It's only
 
 ## General node bootstrap
 
-When a node starts for the first time it must generate a CA and signing certificate. The signing certificate must be added as event and be self-signed. The event must include the CA in the tree. The signing certificate must contain the a SAN with oid: `1.3.6.1.4.1.54851.4`, indicating KvK. Both should have an extra extension indicating type. The CA private key is stored securely in this process and must be stored elsewhere as backup key by the node operator. A mTLS certificate may be generated as well (local, development, test).
+When a node starts for the first time it must generate a CA and signing certificate. The signing certificate must be added as event and be self-signed. The event must include the CA in the tree. The signing certificate must contain the a SAN with oid: `1.3.6.1.4.1.54851.4`, indicating KvK. Both should have an extra extension indicating type. The CA private key is stored securely in this process and must be stored elsewhere as backup key by the node operator. A mTLS certificate may be generated as well (local, development, test). If no mTLS certificate is generated it must be loaded into the Nuts node before it can connect to other nodes.
+
+The mTLS certificate will have to be sent to the network authority. The network authority must validate the certificate and must confirm the person who gave it works for the organisation identified by the KvK number.
 
 Note: the common name should reflect the name (human readable), the KvK number is used as identifier.
 
@@ -77,12 +79,9 @@ An advertised proof-event could be made mandatory for an organisation in the act
 
 ## The link between mTLS, JWT and login contract
 
-There no longer is a cryptographic link between the mTLS certificate and the signing certificate. The only link will be the vendor ID in the signed event. This is within control of the vendor itself (for the signing certificate). So what if it decides to spoof an identifier? In all cases data will be transmitted when a user is involved. Using the oauth flow, the first step would be for an actor to send the login contract (holds the user with cryptographic proof) in a JWT (signed with the signing key) over a mTLS connection. The SAN from the client certificate can be compared with the SAN from the certificate (also present in registry) that was used in signing the JWT. If there's no match, there's no access.
+There no longer is a cryptographic link between the mTLS certificate and the signing certificate. The only link will be the vendor ID (KvK) in the signed event. This is within control of the vendor itself (for the signing certificate). So what if it decides to spoof an identifier? In all cases data will be transmitted when a user is involved. Using the oauth flow, the first step would be for an actor to send the login contract (holds the user with cryptographic proof) in a JWT (signed with the signing key) over a mTLS connection. The SAN from the client certificate can be compared with the SAN from the certificate (also present in registry) that was used in signing the JWT. If there's no match, there's no access.
 
-This does mean that the mTLS certificate has to be verified by the network authority!
-
-* TODO (Rein): "has to be verified by the network authority" what does 'verify' mean in this context?
-* TODO (Rein): "vendor ID" is mentioned once in the document and not explained. Is it relevant here? Since it probably won't be present in the certificates discussed here.
+This does mean that the mTLS certificate has to be verified by the network authority! The person submitting the certificate must work for the organisation with the advertised KvK.
 
 # Attack vectors
 
@@ -100,10 +99,7 @@ In the end it would lead to whoever is trying to do this. But things could be im
 
 - a more secure proof, linking the care organisation to the vendor. Certificates, KvK attributes, etc. But these can be expensive, complicated or are simply not there yet.
 - the network authority could monitor care organisations added and check their KvK.
-- others?
-
-* TODO (Rein): We could disallow obscure characters for care organisation names which also helps to prevent human/copy paste errors (UTF-8 has a bunch of characters which look like a space character or a simple " or ').
-* TODO (Rein): What would the network authority check, when is a company considered a valid vendor? This step is also missing in the bootstrap section.
+- disallow obscure characters (Then Nuts won't work in china yet...)
 
 # Loose ends
 
