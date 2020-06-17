@@ -41,25 +41,23 @@ Using this as a base, we can have certain certificates be self-signed. It's only
 
 ## General node bootstrap
 
-When a node starts for the first time it must generate a CA and signing certificate. The signing certificate must be added as event and be self-signed. The event must include the CA in the tree. The CA certificate and signing certificate must contain the same SAN identifier. Both should have an extra extension indicating type. The CA private key is dumped to the console and must be stored as backup key by the node operator. A mTLS certificate may be generated as well (local, development, test).
+When a node starts for the first time it must generate a CA and signing certificate. The signing certificate must be added as event and be self-signed. The event must include the CA in the tree. The signing certificate must contain the a SAN with oid: `1.3.6.1.4.1.54851.4`, indicating KvK. Both should have an extra extension indicating type. The CA private key is stored securely in this process and must be stored elsewhere as backup key by the node operator. A mTLS certificate may be generated as well (local, development, test).
 
-* TODO (Rein): Why SAN and not just common name? If SAN, what kind? Why must they equal (CA cert and signing cert SANs)? Why the extension indicating its type?
-* TODO (Rein): Dumping a CA private key to console sounds like bad practice to me. What if it gets logged to a log aggregation system? It'd rather have an administrator issue a command which writes the private key to a file (on the administrator's system or the remote node). Maybe protected by a passphrase.
+Note: the common name should reflect the name (human readable), the KvK number is used as identifier.
 
-## Network authority bootstrap
+## Network authority bootstrap 
+
+In addition to _General node bootstrap_
 
 The network authority adds its signing certificate(s) to the registry and therefore defines the root of trust. The mTLS certificate of the network authority must be broadcasted using various media.
 
 The network authority adds vendor TLS certificates via signed events. These can be self-signed or have been issued by a TTP for extra trust.
 
-* TODO (Rein): Not completely clear to me reading these 3 sections: do we want to support non-vendors to run a Nuts node?
-
 ## Adding a vendor
 
-Since the mTLS certificate can't be used for signing events, the vendor must have a way to add a signing certificate. It does this by just publishing it, it's DN and extensions just have to be unique for other nodes to accept it. This vendor certificate doesn't have any value yet. It's important to remember that both the mTLS certificate and the signing certificate are in control of the vendor. So anything that will be signed with the signing certificate proves the relation from the vendor to the event contents (but not the other way around).
+Since the mTLS certificate can't be used for signing events, the vendor must have a way to add a signing certificate. It does this by just adding a self-signed event to the registry, its DN and KvK extension just have to be unique for other nodes to accept it. If certificates with the same KvK have been added by different CA's, they are not accepted. This vendor certificate doesn't have any value yet. It's important to remember that both the mTLS certificate and the signing certificate are in control of the vendor. So anything that will be signed with the signing certificate proves the relation from the vendor to the event contents (but not the other way around).
 
-TODO (Rein): What does "publishing it" mean in this context?
-TODO (Rein): Why must it be unique? Uniqueness for X.509 extensions is rather eww (since it's ASN.1). You could also use issuerDN + serial which is also unique by convention)
+TODO (Rein): Why must it be unique? Uniqueness for X.509 extensions is rather eww (since it's ASN.1). You could also use issuerDN + serial which is also unique by convention) << the first node to claim a KvK owns it.
 
 ## Adding an organisation
 
