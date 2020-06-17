@@ -65,17 +65,14 @@ The vendor can add an organisation by uploading a proof and signing the event wi
 
 The proof can be:
 
-- A certificate issued by a TTP, this certificate proves the organisation is a care organisation. (BUT: expensive, not correct, etc) It might also prove some identifiers (SAN).
+- A certificate issued by a TTP (pkio, vecozo, etc), this certificate proves the organisation is a care organisation. (BUT: expensive, not correct, etc) It might also prove some identifiers (SAN). To be a proof some data will have to be signed with the private key. For example, the KvK of the vendor could be signed. This is all done via the vendor software. (or we could support it from the node). 
 
-- Uploading some proof of possession of the registered domain. This can be done by a care organisation member that signs a statement with an Irma signature using the e-mail attribute. The e-mail address used must be found on the website of the organisation (domain also present in entry) or it must be present in the /.well-known/nuts.txt file. This would allow for domains to differ from the e-mail address.
+- Uploading some proof of possession of the registered domain. This can be done by a care organisation member that signs a statement with an Irma signature using the e-mail attribute. The e-mail address used must be found on the website of the organisation (domain also present in entry) or it must be present in the /.well-known/nuts.txt file (see [RFC8615](https://tools.ietf.org/html/rfc8615) for /.well-known). This would allow for domains to differ from the e-mail address.
 
 This in itself doesn't proof an organisation is a care organisation. But it would allow for a user to check the advertised website and judge for themselves if it's trustworthy.
 
 An advertised proof-event could be made mandatory for an organisation in the actor role. This event would be signed with the vendor key. This will proof that the organisation member is using the vendor software for adding the proof.
 
-* TODO (Rein): Explain `.well-known`
-* TODO (Rein): A certificate in itself is no 'Proof of Possession' (the organisation being the vendor's client), since it's public. Should the private key associated with the certificate be used to sign the proof, so POP is established?
-* TODO (Rein): Which TTPs? What are the (global) requirements for a CA to be considered TTP for Nuts?
 * TODO: does it have to be renewed. How does the care organisation revoke the proof? << remove info from .well-known?
 
 ## The link between mTLS, JWT and login contract
