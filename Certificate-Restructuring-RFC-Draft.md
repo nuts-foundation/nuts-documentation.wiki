@@ -30,9 +30,13 @@ Using this as a base, we can have certain certificates be self-signed. It's only
 
 # Changes in specification
 
+## General node bootstrap
+
+When a node starts for the first time it must generate a CA and signing certificate. The signing certificate must be added as event and be self-signed. The event must include the CA in the tree. The CA and certificate must contain the same SAN identifier. Both should have an extra extension indicating type. The CA private key is dumped to the console and must be stored as backup key by the node operator. A mTLS certificate may be generated as well (local, development, test).
+
 ## Network authority bootstrap
 
-The network authority adds the first certificate(s) to the registry and therefore defines the root of trust. This can be a single self-signed certificate or a CA-tree. Using a CA offers benefits with renewing and revoking in production. This event that may be unsigned or self-signed.
+The network authority adds it's signing certificate(s) to the registry and therefore defines the root of trust. The mTLS certificate of the network authority must be broadcasted using various media.
 
 The network authority adds vendor TLS certificates via signed events. These can be self-signed or have been issued by a TTP for extra trust.
 
