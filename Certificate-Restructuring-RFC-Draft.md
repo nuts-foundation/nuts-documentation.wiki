@@ -58,7 +58,35 @@ This in itself doesn't proof an organisation is a care organisation. But it woul
 
 An advertised proof-event could be made mandatory for an organisation in the actor role. This event would be signed with the vendor key. This will proof that the organisation member is using the vendor software for adding the proof.
 
-TODO: does it have to be renewed. How does the care organisation revoke the proof?
+TODO: does it have to be renewed. How does the care organisation revoke the proof? << remove info from .well-known?
+
+## The link between mTLS, JWT and login contract
+
+There no longer is a cryptographic link between the mTLS certificate and the signing certificate. The only link will be the vendor ID in the signed event. This is within control of the vendor itself (for the signing certificate). So what if it decides to spoof an identifier? In all cases data will be transmitted when a user is involved. Using the oauth flow, the first step would be for an actor to send the login contract (holds the user with cryptographic proof) in a JWT (signed with the signing key) over a mTLS connection. The SAN from the client certificate can be compared with the SAN from the certificate (also present in registry) that was used in signing the JWT. If there's no match, there's no access.
+
+This does mean that the mTLS certificate has to be verified by the network authority!
+
+# Attack vectors
+
+## Impersonate all the way
+
+This attack would involve a party that doesn't have access to any existing keys or software, just a Nuts node. The first step would be to get accepted to the network. This could be done by faking a company that creates software. The network authority should do a thorough check if the person/company is legit (This would involve an identity check!). There should be enough red-flags there (like the absence of software). In a production network a PKIO certificate could add extra protection. If the attacker actually has all this covered, it could go to the next step. It'll add a signing key corresponding with the mTLS certificate. No harm there. Now it needs a real care organisation to vouch for them or a fake care organisation. The first could be done through fishing, the latter could be done by providing the proof based on domain/email signature. Some websites for care providers have pretty lengthy names, so replacing a character isn't that difficult (UTF-8 anyone?). It fully controls that domain and it's email addresses. Done, the attacker now has a care organisation in the registry, a fake organisation with a domain almost the same as a real domain. (It could even copy the entire website to the original domain). The attacker's node will auto-ack any consent that it'll be given. Now it only has to wait for other care organisations to add consent. It's almost impossible for consent-givers to verify if the attacker is legit or not. Once consent has been given it could use a stolen phone (or other token) to provide an identity for the login-contract. It now has data.
+
+But some things will be curious:
+ - the organisation will only be an actor, it can't hand out consent since it would generate too many BSN misses.
+ - the organisation will only have a very small set of users (stolen devices). This wouldn't be noticeable for a small organisation though. It could be a viable attack on a specific person (celebrity).
+ - the logging would be visible for the patient, which contains an unknown person identity.
+ - the KvK for the advertised care organisation doesn't match with the real one. (It would be totally different)
+
+In the end it would lead to whoever is trying to do this. But things could be improved:
+
+- a more secure proof, linking the care organisation to the vendor. Certificates, KvK attributes, etc. But these can be expensive, complicated or are simply not there yet.
+- the network authority could monitor care organisations added and check their KvK.
+- others?
+
+
+
+
 
 # Loose ends
 
