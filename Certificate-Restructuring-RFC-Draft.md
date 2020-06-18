@@ -3,6 +3,12 @@
 
 The goal of this RFC is to change the certificate tree structure and make it more manageable.
 
+# Extra feature requests
+
+- reverse-proxy configuration for vendors, make it easier to allow certain certs without being a CA: whitelisting.
+- make it easier for a vendor to be accepted on the network. Tool support
+- less CA tree for clarity
+
 # Changes in requirements
 
 Individual points are discussed in different paragraphs
